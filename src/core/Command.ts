@@ -349,8 +349,8 @@ export class Commands {
     }
     public static set current(value: Command) {
         // update body..
-        document.body.setAttribute("current-command-id", value.name);
         Commands._current = value;
+        document?.body.dispatchEvent(new CustomEvent("currentCommandChanged", { detail: value }))
     }
 
     protected static app: App;
