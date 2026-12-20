@@ -282,6 +282,7 @@ export default class Command<T = any, TR = any> {
             throw new Error("Handler must be specified...");
         }
         const d = this.eventScope.listen((e) => {
+            Commands.current = this;
             const ce = e as CustomEventEx<any,any>;
             try {
                 ce.executed = true;
@@ -298,6 +299,7 @@ export default class Command<T = any, TR = any> {
         if (this.route) {
             detail = this.updateRoute(detail);
         }
+        Commands.current = this;
         this.eventScope.dispatch(document.body, detail, { cancelable, bubbles: true });
     }
 
@@ -340,6 +342,16 @@ export default class Command<T = any, TR = any> {
 }
 
 export class Commands {
+
+    private static _current: Command;
+    public static get current(): Command {
+        return Commands._current;
+    }
+    public static set current(value: Command) {
+        // update body..
+        document.body.setAttribute("current-command-id", value.name);
+        Commands._current = value;
+    }
 
     protected static app: App;
 
