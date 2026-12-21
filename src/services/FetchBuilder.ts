@@ -253,6 +253,10 @@ export default class FetchBuilder {
         return this.append({ fetchProxy });
     }
 
+    public hideBusyIndicator(hide = true) {
+        return this.append({ hideBusyIndicator: hide })
+    }
+
     public async execute<T>(ensureSuccess = true,
         postProcessor: (r: Response, next?: (data) => any) => T | Promise<T>): Promise<{ result: T, headers: any, status: number }> {
 
