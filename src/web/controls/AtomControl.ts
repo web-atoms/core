@@ -382,7 +382,7 @@ export class AtomControl extends AtomComponent {
             return;
         }
 
-        if (/^(data|aria)\-/.test(name)) {
+        if (/^(data|aria|styler)\-/.test(name)) {
             if (value === null) {
                 element.removeAttribute(name);
                 return;
