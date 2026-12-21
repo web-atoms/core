@@ -382,7 +382,7 @@ export class AtomControl extends AtomComponent {
             return;
         }
 
-        if (/^(data|aria|styler)\-/.test(name)) {
+        if (/^(data|aria)\-/.test(name)) {
             if (value === null) {
                 element.removeAttribute(name);
                 return;
@@ -398,6 +398,22 @@ export class AtomControl extends AtomComponent {
         }
 
         if (/^style/.test(name)) {
+
+            if(name.startsWith("r-",5)) {
+                if (value === null) {
+                    element.removeAttribute(name);
+                    return;
+                }
+                if (typeof value === "object") {
+                    value = JSON.stringify(value);
+                }
+                if (typeof value !== "string") {
+                    value = value.toString();
+                }
+                element.setAttribute(name, value);
+                return;
+            }
+
             name = name.substring(5);
             if (name.startsWith("-")) {
                 name = fromHyphenToCamel(name.substring(1));
